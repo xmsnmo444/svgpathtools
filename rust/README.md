@@ -8,6 +8,10 @@ integration interval, error tolerance and subdivision limit.
 
 ## Try it
 
+Prebuilt Windows x64 wheels for both packages, installation instructions,
+timing data and SHA-256 checksums are on the
+[preview release page](https://github.com/xmsnmo444/svgpathtools/releases/tag/rust-v0.1.0-alpha.1).
+
 From the repository root, with Python and Cargo available, run
 
 ```sh

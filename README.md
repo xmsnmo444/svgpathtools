@@ -39,6 +39,15 @@ Some included tools:
 
 ## Setup
 
+### Windows x64 Rust preview
+
+This fork has a preview build that accelerates cubic Bézier length calculations.
+Download both wheels and follow the installation example on the
+[preview release page](https://github.com/xmsnmo444/svgpathtools/releases/tag/rust-v0.1.0-alpha.1).
+The [accelerator README](rust/README.md) includes build instructions and reproducible benchmarks.
+
+### Upstream PyPI package
+
 ```bash
 $ pip install svgpathtools
 ```  
@@ -49,10 +58,6 @@ You can download the source from Github and install by using the command (from i
 ```bash
 $ python setup.py install
 ```
-
-This branch provides an optional Rust accelerator for cubic Bézier arc length.
-See the installation instructions and measured workloads in the
-[accelerator README](rust/README.md).
 
 ## Credit where credit's due
 Much of the core of this module was taken from [the svg.path (v2.0) module](https://github.com/regebro/svg.path).  Interested svg.path users should see the compatibility notes at bottom of this readme.

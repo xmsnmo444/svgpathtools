@@ -3,10 +3,10 @@ import codecs
 import os
 
 
-VERSION = '1.8.0'
+VERSION = '1.8.0+rust.1'
 AUTHOR_NAME = 'Andy Port'
 AUTHOR_EMAIL = 'AndyAPort@gmail.com'
-GITHUB = 'https://github.com/mathandy/svgpathtools'
+GITHUB = 'https://github.com/xmsnmo444/svgpathtools'
 
 _here = os.path.abspath(os.path.dirname(__file__))
 
@@ -27,8 +27,8 @@ setup(name='svgpathtools',
       author=AUTHOR_NAME,
       author_email=AUTHOR_EMAIL,
       url=GITHUB,
-      download_url='{}/releases/download/{}/svgpathtools-{}-py3-none-any.whl'
-                   ''.format(GITHUB, VERSION, VERSION),
+      project_urls={'Upstream': 'https://github.com/mathandy/svgpathtools',
+                    'Preview releases': GITHUB + '/releases'},
       license='MIT',
       install_requires=['numpy', 'svgwrite', 'scipy'],
       python_requires='>=3.8',

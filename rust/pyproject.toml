@@ -10,5 +10,9 @@ license-files = ["LICENSE.txt"]
 dependencies = ["cffi; platform_python_implementation != 'PyPy'"]
 dynamic = ["version"]
 
+[project.urls]
+Source = "https://github.com/xmsnmo444/svgpathtools/tree/perf/rust-bezier/rust"
+Releases = "https://github.com/xmsnmo444/svgpathtools/releases"
+
 [tool.maturin]
 bindings = "cffi"

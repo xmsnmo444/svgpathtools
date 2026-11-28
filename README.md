@@ -50,6 +50,10 @@ You can download the source from Github and install by using the command (from i
 $ python setup.py install
 ```
 
+This branch provides an optional Rust accelerator for cubic Bézier arc length.
+See the installation instructions and measured workloads in the
+[accelerator README](rust/README.md).
+
 ## Credit where credit's due
 Much of the core of this module was taken from [the svg.path (v2.0) module](https://github.com/regebro/svg.path).  Interested svg.path users should see the compatibility notes at bottom of this readme.
 

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.8,<2"]
+build-backend = "maturin"
+
+[project]
+name = "svgpathtools-rust"
+requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+dependencies = ["cffi; platform_python_implementation != 'PyPy'"]
+dynamic = ["version"]
+
+[tool.maturin]
+bindings = "cffi"

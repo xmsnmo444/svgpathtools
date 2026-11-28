@@ -11,6 +11,7 @@ except ImportError:
     from collections import MutableSequence  # noqa
 from warnings import warn
 from operator import itemgetter
+from math import isfinite
 import numpy as np
 from itertools import tee
 from functools import reduce
@@ -26,6 +27,14 @@ try:
     _quad_available = True
 except:
     _quad_available = False
+
+try:
+    from svgpathtools_rust import lib as _rust_lib
+    from scipy import LowLevelCallable
+except (ImportError, OSError):
+    _rust_cubic_speed = None
+else:
+    _rust_cubic_speed = LowLevelCallable(_rust_lib.cubic_bezier_speed)
 
 # Internal dependencies
 from .bezier import (bezier_intersections, bezier_bounding_box, split_bezier,
@@ -1258,8 +1267,7 @@ class CubicBezier(object):
 
         # using scipy.integrate.quad is quick
         if _quad_available:
-            s = quad(lambda tau: abs(self.derivative(tau)), t0, t1,
-                            epsabs=error, limit=1000)[0]
+            s = _integrate_cubic_speed(self, t0, t1, error)
         else:
             s = segment_length(self, t0, t1, self.point(t0), self.point(t1),
                                error, min_depth, 0)
@@ -1428,6 +1436,30 @@ class CubicBezier(object):
     def scaled(self, sx, sy=None, origin=0j):
         """Scale transform.  See `scale` function for further explanation."""
         return scale(self, sx=sx, sy=sy, origin=origin)
+
+
+_standard_cubic_derivative = CubicBezier.derivative
+
+
+def _integrate_cubic_speed(curve, t0, t1, error):
+    """Integrate using the Rust callback for ordinary SVG control points."""
+    if (_rust_cubic_speed is not None
+            and type(curve) is CubicBezier
+            and getattr(curve.derivative, '__func__', None) is _standard_cubic_derivative
+            and 0 <= t0 <= 1 and 0 <= t1 <= 1):
+        points = curve.bpoints()
+        # Small integers also represent SVG coordinates exactly as doubles.
+        if all(type(p) in (float, complex) or (type(p) is int and abs(p) <= 2**53)
+               for p in points):
+            p0, p1, p2, p3 = points
+            d0, d1, d2 = p1 - p0, p2 - p1, p3 - p2
+            args = (d0.real, d0.imag, d1.real, d1.imag, d2.real, d2.imag)
+            # Keep the Python arithmetic for nonfinite data and overflow cases.
+            if isfinite(6 * sum(map(abs, args))):
+                return quad(_rust_cubic_speed, t0, t1, args=args,
+                            epsabs=error, limit=1000)[0]
+    return quad(lambda t: abs(curve.derivative(t)), t0, t1,
+                epsabs=error, limit=1000)[0]
 
 
 class Arc(object):

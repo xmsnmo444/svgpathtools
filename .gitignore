@@ -3,6 +3,7 @@
 /svgpathtools/nonunittests
 build
 svgpathtools.egg-info
+/rust/target/
 !.travis.yml
 !/.gitignore
 !/.github
